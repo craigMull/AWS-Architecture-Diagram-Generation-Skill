@@ -13,6 +13,9 @@ Desktop.ini
 # Generated exports (re-export from .drawio source)
 *.png
 
+# Build output
+dist/
+
 # Environment
 .env
 .env.*
