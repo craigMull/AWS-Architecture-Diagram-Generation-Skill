@@ -98,7 +98,7 @@ Category fills (full table in `references/aws-icon-reference.md`): Compute `#ED7
 
 Icon-name pitfalls: `lambda` (NOT `lambda_function`), `role` or `identity_and_access_management` (NOT `iam` — no such icon), `s3`, `aurora`, `amplify`. An invalid `resIcon` silently renders a blank tile — always verify against `references/aws-icon-reference.md`.
 
-**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. **Every edge carries a directional arrowhead** (`endArrow=block;endFill=1`, `startArrow=none`) — directionality is a hard requirement. **Never let a line pass over an icon tile** — route around icons with explicit waypoints (`<Array as="points"><mxPoint x="…" y="…"/></Array>`) through empty rows/columns. Color by type:
+**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. **Every edge carries a directional arrowhead** (`endArrow=block;endFill=1`, `startArrow=none`) — directionality is a hard requirement. **Never let a line pass over an icon tile** — route around icons with explicit waypoints (`<Array as="points"><mxPoint x="…" y="…"/></Array>`) through empty rows/columns. **Arrows attach perpendicular to the surface** — a horizontal edge into a left/right edge, a vertical edge into a top/bottom edge; never let the arrow run along the edge it attaches to (align the incoming line's end to the target's face centre). Color by type:
 
 | Relationship | Color | Style |
 |-------------|-------|-------|
