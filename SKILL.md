@@ -56,9 +56,19 @@ Before writing any XML:
 
 ### Step 2: Generate the Draw.io XML
 
+**Canvas — pin to light (critical):** draw.io Desktop v33+ applies "adaptive colours" that follow the OS system theme; on a dark-mode machine the page renders near-black even with light cell fills. Always set both attributes on `<mxGraphModel>`:
+
+```xml
+<mxGraphModel ... background="#ffffff" adaptiveColors="none" ...>
+```
+
+This forces a white canvas in the GUI *and* in CLI export regardless of system appearance. (`--theme light` exists but is not reliable — the XML attribute is.)
+
 Write the `.drawio` file following these layout rules:
 
 **Flow direction:** Left-to-right. Users/external on far left, AWS Cloud on right.
+
+**Multi-account / multi-zone layouts:** stack the accounts or zones VERTICALLY (control plane / pipeline on top, application / data plane below). Flow INSIDE each zone runs left-to-right. Put external actors (users, source repos) on the far LEFT and external integrations (brokers, notification APIs) on the RIGHT. Keep the legend at the BOTTOM.
 
 **Grid alignment:** Use `gridSize=10`. All coordinates on multiples of 10. Primary-flow icons share a horizontal centerline (same `y`). Related nodes stack vertically on same `x`.
 
@@ -76,18 +86,28 @@ Write the `.drawio` file following these layout rules:
 
 All containers: `container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=30`
 
-**Resource icons:** `shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>` — size 48x48, label below: `verticalLabelPosition=bottom;verticalAlign=top`
+**Resource icons:** `shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>` — 48×48 (`aspect=fixed`), label below. Colour the tile with the AWS category fill so services are recognisable at a glance:
 
-**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. Color by type:
+```
+outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=<CATEGORY>;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=11;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>
+```
+
+Category fills (full table in `references/aws-icon-reference.md`): Compute `#ED7100` · Storage `#3F8624` · Database `#C925D1` · Networking `#8C4FFF` · Security `#DD3522` · Application Integration `#E7157B` · Management `#E7157B` · Developer Tools `#C925D1` · AI/ML `#01A88D`.
+
+Icon-name pitfalls: `lambda` (NOT `lambda_function`), `role` or `identity_and_access_management` (NOT `iam` — no such icon), `s3`, `aurora`, `amplify`. An invalid `resIcon` silently renders a blank tile — always verify against `references/aws-icon-reference.md`.
+
+**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. **Every edge carries a directional arrowhead** (`endArrow=block;endFill=1`, `startArrow=none`) — directionality is a hard requirement. Color by type:
 
 | Relationship | Color | Style |
 |-------------|-------|-------|
 | Network / data flow | `#8C4FFF` | solid |
+| Cross-account deploy | `#147EB4` | solid |
+| Database | `#C925D1` | solid |
 | Directory / AD | `#248814` | solid |
 | Security (KMS, SG) | `#DD3522` | dashed |
 | Monitoring (CloudWatch) | `#E7157B` | dashed |
 
-Label edges with port/protocol where relevant.
+Label edges with port/protocol where relevant (e.g. `HTTPS`, `SQL`).
 
 **Title:** Plain text cell, centered top, `fontSize=15;fontStyle=1`
 
@@ -137,6 +157,9 @@ Provide the user with:
 - ALWAYS verify `resIcon` values against `references/aws-icon-reference.md`
 - ALWAYS use orthogonal edge style (no diagonal lines)
 - ALWAYS include a title and legend
+- ALWAYS pin the canvas light: `background="#ffffff" adaptiveColors="none"` on `<mxGraphModel>`
+- ALWAYS add a directional arrowhead (`endArrow=block;endFill=1`) to every edge
+- ALWAYS colour every resource-icon tile with its AWS category fill
 
 ## Examples
 
@@ -155,5 +178,6 @@ With left-to-right flow: Users → CloudFront → API Gateway → Lambda → Dyn
 ## File References
 
 - Icon names and style templates: `references/aws-icon-reference.md`
-- Working template example: `assets/basic-vpc-template.drawio`
-- PNG export script: `scripts/export-png.ps1`
+- Single-VPC template example: `assets/basic-vpc-template.drawio`
+- Multi-account CICD example (vertical stack, directional edges): `assets/multi-account-cicd-example.drawio`
+- PNG export script: `scripts/export-png.sh` (macOS/Linux) and `scripts/export-png.ps1` (Windows)

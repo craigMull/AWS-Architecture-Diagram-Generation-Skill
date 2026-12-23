@@ -111,7 +111,8 @@ fontSize=11;fontColor=#232F3E;
 
 | Service | resIcon Value | Notes |
 |---------|--------------|-------|
-| IAM | `iam` | Identity management |
+| IAM | `identity_and_access_management` | Identity &amp; access management |
+| IAM Role | `role` | Individual role |
 | Cognito | `cognito` | User pools |
 | KMS | `kms` | Key management |
 | Secrets Manager | `secrets_manager` | Secrets |
@@ -172,6 +173,7 @@ fontSize=11;fontColor=#232F3E;
 | CodeDeploy | `codedeploy` | Deploy |
 | CodeCommit | `codecommit` | Source control |
 | Cloud9 | `cloud9` | IDE |
+| Amplify | `amplify` | Frontend build &amp; hosting |
 
 ## AI/ML
 

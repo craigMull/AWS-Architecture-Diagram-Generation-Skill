@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net" modified="2024-01-15T10:00:00.000Z" agent="Kiro" version="22.1.0" type="device">
   <diagram id="aws-basic-vpc" name="Basic VPC Architecture">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0" background="#ffffff" adaptiveColors="none">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
@@ -82,32 +82,32 @@
 
         <!-- Edges -->
         <!-- User to IGW -->
-        <mxCell id="edge_user_igw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="igw">
+        <mxCell id="edge_user_igw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="igw">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
         <!-- IGW to ALB -->
-        <mxCell id="edge_igw_alb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="vpc" source="igw" target="alb">
+        <mxCell id="edge_igw_alb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="vpc" source="igw" target="alb">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
         <!-- ALB to Lambda -->
-        <mxCell id="edge_alb_lambda" value="HTTPS:443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#8C4FFF;" edge="1" parent="vpc" source="alb" target="lambda_fn">
+        <mxCell id="edge_alb_lambda" value="HTTPS:443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#8C4FFF;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=9;fontColor=#8C4FFF;" edge="1" parent="vpc" source="alb" target="lambda_fn">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
         <!-- Lambda to RDS -->
-        <mxCell id="edge_lambda_rds" value="TCP:5432" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C925D1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#C925D1;" edge="1" parent="vpc" source="lambda_fn" target="rds">
+        <mxCell id="edge_lambda_rds" value="TCP:5432" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#C925D1;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#C925D1;" edge="1" parent="vpc" source="lambda_fn" target="rds">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
         <!-- Lambda to S3 (via VPC endpoint implied) -->
-        <mxCell id="edge_lambda_s3" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=1;dashed=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#3F8624;" edge="1" parent="region" source="lambda_fn" target="s3">
+        <mxCell id="edge_lambda_s3" value="HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F8624;strokeWidth=1;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=9;fontColor=#3F8624;" edge="1" parent="region" source="lambda_fn" target="s3">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
         <!-- CloudWatch monitoring (dashed pink) -->
-        <mxCell id="edge_cw_lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="region" source="cloudwatch" target="lambda_fn">
+        <mxCell id="edge_cw_lambda" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#E7157B;strokeWidth=1;dashed=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="region" source="cloudwatch" target="lambda_fn">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
 
