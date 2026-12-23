@@ -86,6 +86,8 @@ Write the `.drawio` file following these layout rules:
 
 All containers: `container=1;collapsible=0;verticalAlign=top;align=left;spacingLeft=30`
 
+**Security groups** are drawn as a dashed, transparent-fill container that **encompasses** the service(s) it protects — never as a separate box beside the resource. Use `shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;fillColor=none;dashed=1;strokeColor=#DD3522` and parent the protected resource icons inside it.
+
 **Resource icons:** `shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.<name>` — 48×48 (`aspect=fixed`), label below. Colour the tile with the AWS category fill so services are recognisable at a glance:
 
 ```
@@ -96,7 +98,7 @@ Category fills (full table in `references/aws-icon-reference.md`): Compute `#ED7
 
 Icon-name pitfalls: `lambda` (NOT `lambda_function`), `role` or `identity_and_access_management` (NOT `iam` — no such icon), `s3`, `aurora`, `amplify`. An invalid `resIcon` silently renders a blank tile — always verify against `references/aws-icon-reference.md`.
 
-**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. **Every edge carries a directional arrowhead** (`endArrow=block;endFill=1`, `startArrow=none`) — directionality is a hard requirement. Color by type:
+**Edges:** Always `edgeStyle=orthogonalEdgeStyle;rounded=0` with explicit `exitX/exitY/entryX/entryY` anchors. **Every edge carries a directional arrowhead** (`endArrow=block;endFill=1`, `startArrow=none`) — directionality is a hard requirement. **Never let a line pass over an icon tile** — route around icons with explicit waypoints (`<Array as="points"><mxPoint x="…" y="…"/></Array>`) through empty rows/columns. Color by type:
 
 | Relationship | Color | Style |
 |-------------|-------|-------|
@@ -160,6 +162,8 @@ Provide the user with:
 - ALWAYS pin the canvas light: `background="#ffffff" adaptiveColors="none"` on `<mxGraphModel>`
 - ALWAYS add a directional arrowhead (`endArrow=block;endFill=1`) to every edge
 - ALWAYS colour every resource-icon tile with its AWS category fill
+- ALWAYS route edges so no line overlaps an icon (use waypoints around icons)
+- ALWAYS draw a security group as a dashed transparent container encompassing its service(s)
 
 ## Examples
 
